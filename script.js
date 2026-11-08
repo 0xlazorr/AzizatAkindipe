@@ -1,46 +1,68 @@
-// Sticky Navigation Menu
-let nav = document.querySelector("nav");
-let scrollBtn = document.querySelector(".scroll-button a");
+// Menu Lifecycle Explicit FSM
+const MenuState = Object.freeze({
+  CLOSED: 'CLOSED',
+  OPEN: 'OPEN'
+});
 
-// Show/hide sticky navigation and scroll button based on scroll position
+class NavigationFSM {
+  constructor() {
+    this.state = MenuState.CLOSED;
+  }
+
+  transitionTo(nextState) {
+    if (this.state === nextState) return;
+    this.state = nextState;
+  }
+}
+
+const navFSM = new NavigationFSM();
+
+// Sticky Navigation Menu
+const nav = document.querySelector("nav");
+const scrollBtn = document.querySelector(".scroll-button a");
+
 window.onscroll = function () {
   if (document.documentElement.scrollTop > 20) {
-    nav.classList.add("sticky");
-    scrollBtn.style.display = "block";
+    if (nav) nav.classList.add("sticky");
+    if (scrollBtn) scrollBtn.style.display = "block";
   } else {
-    nav.classList.remove("sticky");
-    scrollBtn.style.display = "none";
+    if (nav) nav.classList.remove("sticky");
+    if (scrollBtn) scrollBtn.style.display = "none";
   }
 };
 
 // Side Navigation Menu
-let body = document.querySelector("body");
-let navBar = document.querySelector(".navbar");
-let menuBtn = document.querySelector(".menu-btn");
-let cancelBtn = document.querySelector(".cancel-btn");
+const body = document.querySelector("body");
+const navBar = document.querySelector(".navbar");
+const menuBtn = document.querySelector(".menu-btn");
+const cancelBtn = document.querySelector(".cancel-btn");
 
-// Open side navigation
-menuBtn.onclick = function () {
-  navBar.classList.add("active");
-  menuBtn.style.opacity = "0";
-  menuBtn.style.pointerEvents = "none";
-  body.style.overflow = "hidden";
-  scrollBtn.style.pointerEvents = "none";
+const openNavMenu = () => {
+  navFSM.transitionTo(MenuState.OPEN);
+  if (navBar) navBar.classList.add("active");
+  if (menuBtn) {
+    menuBtn.style.opacity = "0";
+    menuBtn.style.pointerEvents = "none";
+  }
+  if (body) body.style.overflow = "hidden";
+  if (scrollBtn) scrollBtn.style.pointerEvents = "none";
 };
 
 const hideNavMenu = () => {
-  navBar.classList.remove("active");
-  menuBtn.style.opacity = "1";
-  menuBtn.style.pointerEvents = "auto";
-  body.style.overflow = "auto";
-  scrollBtn.style.pointerEvents = "auto";
+  navFSM.transitionTo(MenuState.CLOSED);
+  if (navBar) navBar.classList.remove("active");
+  if (menuBtn) {
+    menuBtn.style.opacity = "1";
+    menuBtn.style.pointerEvents = "auto";
+  }
+  if (body) body.style.overflow = "auto";
+  if (scrollBtn) scrollBtn.style.pointerEvents = "auto";
 };
 
-// Close side navigation
-cancelBtn.onclick = hideNavMenu;
+if (menuBtn) menuBtn.onclick = openNavMenu;
+if (cancelBtn) cancelBtn.onclick = hideNavMenu;
 
-// Close side navigation when a menu link is clicked
-let navLinks = document.querySelectorAll(".menu li a");
+const navLinks = document.querySelectorAll(".menu li a");
 navLinks.forEach((link) => {
   link.addEventListener("click", hideNavMenu);
 });
