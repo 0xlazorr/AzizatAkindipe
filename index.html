@@ -15,24 +15,24 @@
 <body>
   <!-- Move to up button -->
   <div class="scroll-button">
-    <a href="#home"><i class="fas fa-arrow-up"></i></a>
+    <a href="#home" aria-label="Scroll to top"><i class="fas fa-arrow-up"></i></a>
   </div>
   <!-- navgaition menu -->
   <nav>
     <div class="navbar">
-      <div class="logo"><a href="">Portfolio</a></div>
+      <div class="logo"><a href="#home">Portfolio</a></div>
       <ul class="menu">
         <li><a href="#home">Home</a></li>
         <li><a href="#about">About</a></li>
         <li><a href="#skills">Skills</a></li>
         <li><a href="#services">Services</a></li>
         <li><a href="#contact">Contact</a></li>
-        <div class="cancel-btn">
+        <div class="cancel-btn" role="button" tabindex="0" aria-label="Close navigation menu">
           <i class="fas fa-times"></i>
         </div>
       </ul>
     </div>
-    <div class="menu-btn">
+    <div class="menu-btn" role="button" tabindex="0" aria-label="Open navigation menu" aria-expanded="false">
       <i class="fas fa-bars"></i>
     </div>
   </nav>
@@ -53,7 +53,7 @@
       </div>
       <div class="secondColumn">
         <div id="imageDiv">
-          <img id="firstImage" src="MyPhotos/AzizatMain.png" alt="">
+          <img id="firstImage" src="MyPhotos/AzizatMain.png" alt="Azizat Akindipe">
         </div>
       </div>
     </div>
@@ -65,7 +65,7 @@
       <div class="title"><span>About Me</span></div>
       <div class="about-details">
         <div class="left">
-          <img src="MyPhotos/AzizatMain.jpg" alt="" />
+          <img src="MyPhotos/AzizatMain.jpg" alt="Azizat Akindipe" />
         </div>
         <div class="right">
           <div class="topic">I Am Passionate About Expressing Myself Through Writings.</div>
@@ -191,7 +191,7 @@
           <div class="icon">
             <i class="fas fa-tablet-alt"></i>
           </div>
-          <div class="topic">Social Media COntents</div>
+          <div class="topic">Social Media Contents</div>
           <p>Captions and Posts, Content Calendars, Engagement-focused content.</p>
         </div>
       </div>
@@ -218,9 +218,9 @@
   <!-- Footer Section Start -->
   <footer>
     <div class="text">
-      <a href="https://www.linkedin.com/in/azizat-akindipe-212437295/"><i class="fab fa-linkedin-in"></i></a>
-      <a href="https://x.com/Zii_heart"><i class="fa-brands fa-square-x-twitter"></i></a>
-      <a href="https://www.instagram.com/akindipeazizat?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw=="><i class="fab fa-instagram"></i></a>
+      <a href="https://www.linkedin.com/in/azizat-akindipe-212437295/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+      <a href="https://x.com/Zii_heart" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)"><i class="fa-brands fa-square-x-twitter"></i></a>
+      <a href="https://www.instagram.com/akindipeazizat?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
       <span><a href="#">&nbsp; AzizatAkindipe</a> | &#169; 2025</span>
     </div>
   </footer>
