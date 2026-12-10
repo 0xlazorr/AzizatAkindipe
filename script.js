@@ -207,16 +207,14 @@ const formStatus = document.getElementById("form-status");
 const contactFormFSM = new ContactFormFSM();
 
 if (contactForm) {
-  contactForm.addEventListener("submit", async (event) => {
-    event.preventDefault();
-    if (contactFormFSM.state === FormState.SUBMITTING) return;
-
+  contactForm.addEventListener("submit", (event) => {
     const formData = new FormData(contactForm);
     const name = String(formData.get("name") || "").trim();
     const email = String(formData.get("email") || "").trim();
     const message = String(formData.get("message") || "").trim();
 
     if (!name || !email || !message) {
+      event.preventDefault();
       if (formStatus) {
         formStatus.textContent = "Please fill in your name, email, and message.";
         formStatus.className = "form-status error";
@@ -228,55 +226,6 @@ if (contactForm) {
     if (contactSubmit) {
       contactSubmit.disabled = true;
       contactSubmit.textContent = "Sending...";
-    }
-    if (formStatus) {
-      formStatus.textContent = "";
-      formStatus.className = "form-status";
-    }
-
-    const controller = new AbortController();
-    const timeoutId = setTimeout(() => controller.abort(), 12000);
-
-    try {
-      const response = await fetch("https://formsubmit.co/ajax/akindipeazizat@gmail.com", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Accept: "application/json"
-        },
-        signal: controller.signal,
-        body: JSON.stringify({
-          name,
-          email,
-          message,
-          _subject: `New Portfolio Message from ${name}`,
-          _honey: String(formData.get("_honey") || "")
-        })
-      });
-      clearTimeout(timeoutId);
-
-      if (!response.ok) {
-        throw new Error(`HTTP ${response.status}`);
-      }
-
-      contactFormFSM.transitionTo(FormState.SUCCESS);
-      contactForm.reset();
-      if (formStatus) {
-        formStatus.textContent = "Message sent! Azizat will get back to you soon.";
-        formStatus.className = "form-status success";
-      }
-    } catch (_err) {
-      clearTimeout(timeoutId);
-      contactFormFSM.transitionTo(FormState.ERROR);
-      if (formStatus) {
-        formStatus.textContent = "Could not send message right now. Please try again.";
-        formStatus.className = "form-status error";
-      }
-    } finally {
-      if (contactSubmit) {
-        contactSubmit.disabled = false;
-        contactSubmit.textContent = "Send Message";
-      }
     }
   });
 }
