@@ -595,6 +595,10 @@ footer a i:hover {
     flex: none;
   }
 
+  .home .text-two {
+    margin-left: 0;
+  }
+
   #firstImage {
     width: clamp(200px, 45vw, 280px);
     height: clamp(200px, 45vw, 280px);
@@ -602,6 +606,16 @@ footer a i:hover {
 }
 
 @media (max-width: 750px) {
+  .home {
+    min-height: 100svh;
+    padding: 92px 0 48px;
+  }
+
+  .home .home-content,
+  section .content {
+    width: 90%;
+  }
+
   nav .navbar {
     width: 90%;
   }
