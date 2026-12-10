@@ -234,6 +234,9 @@ if (contactForm) {
       formStatus.className = "form-status";
     }
 
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), 12000);
+
     try {
       const response = await fetch("https://formsubmit.co/ajax/akindipeazizat@gmail.com", {
         method: "POST",
@@ -241,6 +244,7 @@ if (contactForm) {
           "Content-Type": "application/json",
           Accept: "application/json"
         },
+        signal: controller.signal,
         body: JSON.stringify({
           name,
           email,
@@ -249,6 +253,7 @@ if (contactForm) {
           _honey: String(formData.get("_honey") || "")
         })
       });
+      clearTimeout(timeoutId);
 
       if (!response.ok) {
         throw new Error(`HTTP ${response.status}`);
@@ -261,6 +266,7 @@ if (contactForm) {
         formStatus.className = "form-status success";
       }
     } catch (_err) {
+      clearTimeout(timeoutId);
       contactFormFSM.transitionTo(FormState.ERROR);
       if (formStatus) {
         formStatus.textContent = "Could not send message right now. Please try again.";
