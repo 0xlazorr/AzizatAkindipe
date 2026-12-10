@@ -166,6 +166,11 @@ if (copyrightYearEl) {
   copyrightYearEl.textContent = String(new Date().getFullYear());
 }
 
+const experienceYearsEl = document.getElementById("experience-years");
+if (experienceYearsEl) {
+  experienceYearsEl.textContent = String(Math.max(1, new Date().getFullYear() - 2021));
+}
+
 // Contact Form Explicit FSM
 const FormState = Object.freeze({
   IDLE: "IDLE",
