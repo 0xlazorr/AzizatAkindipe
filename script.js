@@ -160,3 +160,8 @@ window.addEventListener("resize", () => {
     hideNavMenu();
   }
 });
+
+const copyrightYearEl = document.getElementById("copyright-year");
+if (copyrightYearEl) {
+  copyrightYearEl.textContent = String(new Date().getFullYear());
+}
