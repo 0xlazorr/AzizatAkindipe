@@ -206,6 +206,11 @@ const contactSubmit = document.getElementById("contact-submit");
 const formStatus = document.getElementById("form-status");
 const contactFormFSM = new ContactFormFSM();
 
+const formNext = document.getElementById("form-next");
+if (formNext && window.location.origin && window.location.origin !== "null") {
+  formNext.value = `${window.location.origin}${window.location.pathname}#contact`;
+}
+
 if (contactForm) {
   contactForm.addEventListener("submit", (event) => {
     const formData = new FormData(contactForm);
