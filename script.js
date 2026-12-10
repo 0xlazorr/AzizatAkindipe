@@ -142,6 +142,19 @@ document.addEventListener("keydown", (event) => {
   }
 });
 
+const navMenu = document.querySelector(".navbar .menu");
+document.addEventListener("click", (event) => {
+  if (navFSM.state !== MenuState.OPEN) return;
+  const target = event.target;
+  if (
+    navMenu &&
+    !navMenu.contains(target) &&
+    (!menuBtn || !menuBtn.contains(target))
+  ) {
+    hideNavMenu();
+  }
+});
+
 window.addEventListener("resize", () => {
   if (window.innerWidth > 750 && navFSM.state === MenuState.OPEN) {
     hideNavMenu();
