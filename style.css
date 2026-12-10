@@ -610,37 +610,48 @@ footer a i:hover {
     position: fixed;
     left: -100%;
     top: 0;
-    background: rgba(14, 36, 49, 0.96);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
+    background: rgba(14, 36, 49, 0.94);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
     height: 100vh;
-    max-width: 320px;
-    width: 80%;
-    padding-top: 80px;
+    width: min(46vw, 240px);
+    padding: 76px 18px 28px;
     flex-direction: column;
-    align-items: center;
-    gap: 10px;
-    box-shadow: 8px 0 30px rgba(0, 0, 0, 0.25);
-    transition: left 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+    align-items: flex-start;
+    gap: 6px;
+    border-radius: 0 20px 20px 0;
+    border-right: 1px solid rgba(255, 255, 255, 0.12);
+    box-shadow: 12px 0 32px rgba(14, 36, 49, 0.32);
+    transition: left 0.32s cubic-bezier(0.4, 0, 0.2, 1);
   }
 
   .navbar.active .menu {
     left: 0;
   }
 
+  nav .navbar .menu li {
+    width: 100%;
+    margin: 0;
+  }
+
   nav .navbar .menu a {
-    font-size: 20px;
+    font-size: 17px;
     display: block;
     color: #fff;
-    margin: 10px 0;
+    padding: 10px 14px;
+    margin: 2px 0;
+    border-radius: 10px;
+    transition: background-color 0.25s ease, color 0.25s ease;
   }
 
   nav .navbar .menu a::after {
-    background: #6e93f7;
+    display: none;
   }
 
+  nav .navbar .menu a:hover,
   nav.sticky .menu a:hover {
-    color: #6e93f7;
+    background: rgba(110, 147, 247, 0.22);
+    color: #fff;
   }
 
   nav .navbar .media-icons {
@@ -698,5 +709,16 @@ footer a i:hover {
     display: none;
     margin: 0;
     padding: 0;
+  }
+}
+
+@media (min-width: 1440px) {
+  nav .navbar,
+  .home .home-content {
+    max-width: 1320px;
+  }
+
+  section .content {
+    max-width: 1240px;
   }
 }
