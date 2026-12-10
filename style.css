@@ -519,6 +519,59 @@ section .button button:hover {
   margin: auto;
 }
 
+.contact-form {
+  max-width: 560px;
+  margin: 24px auto 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.contact-form input,
+.contact-form textarea {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1.5px solid #cfd9e6;
+  border-radius: 8px;
+  font-family: 'Poppins', sans-serif;
+  font-size: 15px;
+  color: #0E2431;
+  background: #fff;
+  outline: none;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+  border-color: #4070f4;
+  box-shadow: 0 0 0 3px rgba(64, 112, 244, 0.15);
+}
+
+.contact-form textarea {
+  resize: vertical;
+  min-height: 110px;
+}
+
+.contact-form .button button:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.form-status {
+  font-size: 14px;
+  min-height: 20px;
+  margin-top: 4px;
+  color: #0E2431;
+}
+
+.form-status.success {
+  color: #16794f;
+}
+
+.form-status.error {
+  color: #c0392b;
+}
+
 /* Footer CSS */
 footer {
   background: #4070f4;

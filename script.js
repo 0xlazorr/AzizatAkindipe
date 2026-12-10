@@ -165,3 +165,112 @@ const copyrightYearEl = document.getElementById("copyright-year");
 if (copyrightYearEl) {
   copyrightYearEl.textContent = String(new Date().getFullYear());
 }
+
+// Contact Form Explicit FSM
+const FormState = Object.freeze({
+  IDLE: "IDLE",
+  SUBMITTING: "SUBMITTING",
+  SUCCESS: "SUCCESS",
+  ERROR: "ERROR"
+});
+
+const FORM_TRANSITIONS = Object.freeze({
+  [FormState.IDLE]: Object.freeze([FormState.SUBMITTING]),
+  [FormState.SUBMITTING]: Object.freeze([FormState.SUCCESS, FormState.ERROR]),
+  [FormState.SUCCESS]: Object.freeze([FormState.SUBMITTING, FormState.IDLE]),
+  [FormState.ERROR]: Object.freeze([FormState.SUBMITTING, FormState.IDLE])
+});
+
+class ContactFormFSM {
+  constructor() {
+    this.state = FormState.IDLE;
+  }
+
+  canTransitionTo(nextState) {
+    const allowed = FORM_TRANSITIONS[this.state];
+    return Array.isArray(allowed) && allowed.includes(nextState);
+  }
+
+  transitionTo(nextState) {
+    if (this.state === nextState) return false;
+    if (!this.canTransitionTo(nextState)) {
+      throw new Error(`Invalid form transition: ${this.state} -> ${nextState}`);
+    }
+    this.state = nextState;
+    return true;
+  }
+}
+
+const contactForm = document.getElementById("contact-form");
+const contactSubmit = document.getElementById("contact-submit");
+const formStatus = document.getElementById("form-status");
+const contactFormFSM = new ContactFormFSM();
+
+if (contactForm) {
+  contactForm.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    if (contactFormFSM.state === FormState.SUBMITTING) return;
+
+    const formData = new FormData(contactForm);
+    const name = String(formData.get("name") || "").trim();
+    const email = String(formData.get("email") || "").trim();
+    const message = String(formData.get("message") || "").trim();
+
+    if (!name || !email || !message) {
+      if (formStatus) {
+        formStatus.textContent = "Please fill in your name, email, and message.";
+        formStatus.className = "form-status error";
+      }
+      return;
+    }
+
+    contactFormFSM.transitionTo(FormState.SUBMITTING);
+    if (contactSubmit) {
+      contactSubmit.disabled = true;
+      contactSubmit.textContent = "Sending...";
+    }
+    if (formStatus) {
+      formStatus.textContent = "";
+      formStatus.className = "form-status";
+    }
+
+    try {
+      const response = await fetch("https://formsubmit.co/ajax/akindipeazizat@gmail.com", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json"
+        },
+        body: JSON.stringify({
+          name,
+          email,
+          message,
+          _subject: `New Portfolio Message from ${name}`,
+          _honey: String(formData.get("_honey") || "")
+        })
+      });
+
+      if (!response.ok) {
+        throw new Error(`HTTP ${response.status}`);
+      }
+
+      contactFormFSM.transitionTo(FormState.SUCCESS);
+      contactForm.reset();
+      if (formStatus) {
+        formStatus.textContent = "Message sent! Azizat will get back to you soon.";
+        formStatus.className = "form-status success";
+      }
+    } catch (_err) {
+      contactFormFSM.transitionTo(FormState.ERROR);
+      if (formStatus) {
+        formStatus.textContent = "Could not send message right now. Please try again.";
+        formStatus.className = "form-status error";
+      }
+    } finally {
+      if (contactSubmit) {
+        contactSubmit.disabled = false;
+        contactSubmit.textContent = "Send Message";
+      }
+    }
+  });
+}
