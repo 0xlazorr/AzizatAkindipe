@@ -663,6 +663,21 @@ footer a i:hover {
     display: block;
   }
 
+  section .title span {
+    font-size: clamp(24px, 4vw, 30px);
+  }
+
+  section .topic {
+    font-size: clamp(20px, 3.2vw, 25px);
+  }
+
+  .about .about-details .right p,
+  .skills-details p {
+    text-align: left;
+    line-height: 1.65;
+    font-size: 15.5px;
+  }
+
   .skills .skills-details {
     align-items: center;
     justify-content: center;
@@ -691,17 +706,13 @@ footer a i:hover {
 }
 
 @media (max-width: 500px) {
-  .home .text-two {
-    font-size: 55px;
-  }
-
-  .home .text-three {
-    font-size: 33px;
-  }
-
   .skills-details .boxes .per {
-    font-size: 50px;
+    font-size: 44px;
     color: #4070f4;
+  }
+
+  .skills-details .experience .num {
+    font-size: 60px;
   }
 }
 @media (max-width: 400px) {
